@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { members } from '../data/members';
+---
+
+<Layout title="Die Band" description="Sticky Fingers – 40 Jahre Rock 'n' Roll aus Fieberbrunn, Tirol.">
+  <!-- Seiten-Hero -->
+  <section style="background: var(--color-black); padding: 5rem 1.5rem 3rem; border-bottom: 1px solid rgba(217,69,43,0.3);">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h1
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(2.5rem, 8vw, 5rem);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--color-white);
+          margin: 0 0 1rem;
+        "
+      >
+        Die Band
+      </h1>
+      <p style="font-family: var(--font-accent); color: var(--color-red); font-size: 1.1rem; letter-spacing: 0.1em; margin: 0;">
+        Fieberbrunn, Tirol · seit 1981
+      </p>
+    </div>
+  </section>
+
+  <!-- Bandgeschichte -->
+  <section style="background: var(--color-offwhite); padding: 5rem 1.5rem;">
+    <div style="max-width: 720px; margin: 0 auto;">
+      <h2
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(1.5rem, 4vw, 2.5rem);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--color-black);
+          margin: 0 0 2rem;
+        "
+      >
+        Geschichte
+      </h2>
+
+      <div
+        style="
+          font-family: var(--font-body);
+          font-size: 1.05rem;
+          line-height: 1.8;
+          color: var(--color-dark);
+        "
+      >
+        <p>Die Sticky Fingers wurden Ende 1981 in „Fiawabrunn" gegründet. Die Gründungsmitglieder waren Joe (Liachtei) – Gesang und Gitarre, Erwin Raffler (Gesang und Gitarre), Harald Lanzinger (Bass) und Helmut Pletzenauer (Schlagzeug). In dieser Besetzung wurde dann auch bereits 1984 die LP <strong>„For Friends Only"</strong> aufgenommen. Die Liste der Songs aus dieser LP umfasst Eigenkompositionen wie „Cheating Ladies", „Stonehenge", „Country Boy" oder „Waiting for the Train", das wir uns dann voller Stolz auf Ö3 im Radio anhören durften!</p>
+
+        <p>Nach dem tragischen Tod von „Harald" übernahm Pletzer Mich' den Bass. In die späten 80er Jahre fallen dann Auftritte mit „Opus", mit „EAV" (in der vollen Kurhalle Oberlaa), „Andy Baum", „Hansi Lang" oder ein Auftritt auf der Donauinsel in Wien (Headliner „Iron Maiden"). Auch das Erreichen des Popodromfinales, dem bedeutensten Bandwettbewerb jener Zeit, fällt in diese Phase. Dabei spielte die Band neben bekannten Rocknummern immer auch eigene Songs!</p>
+
+        <p>Anfang der 90er, also nach ca 10 Jahren, formierte sich die Band völlig neu. Neben Joe spielte Arno Schwaiger mit dem Bass, Walter Graf nahm hinter dem Schlagzeug Platz und dann halfen meist auch noch Kurt Wieser mit Solis und Peter Neubauer mit seinem Synthi aus. In dieser Besetzung plus Erwin wurde dann 1992 die Musikkassette <strong>„ <em>… but we like it</em> "</strong> eingespielt. Ein Jahr später auf der gleichnamigen CD ist dann auch schon Erich „Ebby" am Schlagzeug zu hören. Die bekanntesten eigenen Songs aus dieser CD sind „Coming back", „Sitting by the Fire", „Really got a Feeling" oder „Country boy".</p>
+
+        <p>In die 90er Jahre fallen viele Konzerte in ganz Österreich, aber auch in Südtirol und Deutschland. Zuhause gab's das Konzert mit der Woodstocklegende „Canned Heat", die ersten „Rockstadlauftritte" im alten Kino in Fiawabrunn, beim „Bourbonstreetfestival" und so weiter.</p>
+
+        <p>Passend dazu kam dann ganz etwas anderes auf den Markt, nämlich eine Dialekt-CD der Sticky Fingers. Auf dieser CD <strong>„Fiawabrunnerisch"</strong> hört man von den „Klebrigen Fingern" Titel wie „Brauna Zucka", „Warum? Wieso? Weshalb?", „Kloane Prinzessin" und „Wuidseelodasaitn".</p>
+
+        <p>Mit der Jahrtausendwende begann dann die Ära der Sängerinnen mit Gerlinde und mit Babsi bzw. etwas später mit Kaan am Bass. Ziemlich zur gleichen Zeit waren die Sticky Fingers dann auch immer öfter mit Akustikgitarre zu hören, sei es als „Sticky Fingers Unplugged", als „BaJo" – hier gibt's auch eine CD <strong>„<em>2 4 U"</em></strong> – oder als „Honky Tonk Acoustic Rock Duo". Zu guter Letzt haben nun die „akustischen" Konzerte – oft mit Markus Niedermoser an der Sologitarre und Lizzy als Sängerin – die „elektrischen" Rockkonzerte abgelöst. Das Programm folgt aber noch immer der gleichen Stilrichtung, einer Mischung aus Rythm &amp; Blues und Rock 'n'roll. „Denn Rock 'n' roll, das tut wohl!"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mitglieder -->
+  <section style="background: var(--color-black); padding: 5rem 1.5rem;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h2
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(1.5rem, 4vw, 2.5rem);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--color-white);
+          margin: 0 0 2rem;
+        "
+      >
+        Mitglieder
+      </h2>
+
+      <table
+        style="
+          width: 100%;
+          border-collapse: collapse;
+          font-family: var(--font-body);
+          font-size: 0.95rem;
+        "
+      >
+        <thead>
+          <tr style="border-bottom: 1px solid rgba(217,69,43,0.5);">
+            <th style="text-align: left; color: var(--color-red); font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 1rem 0.75rem 0;">Name</th>
+            <th style="text-align: left; color: var(--color-red); font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 1rem 0.75rem 0;">Instrument</th>
+            <th style="text-align: left; color: var(--color-red); font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 0 0.75rem 0;">Zeitraum</th>
+          </tr>
+        </thead>
+        <tbody>
+          {members.map((m, i) => (
+            <tr style={`border-bottom: 1px solid rgba(255,255,255,0.06); background: ${i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.02)'};`}>
+              <td style="color: var(--color-offwhite); padding: 0.65rem 1rem 0.65rem 0;">{m.name}</td>
+              <td style="color: rgba(245,240,232,0.6); padding: 0.65rem 1rem 0.65rem 0;">{m.role}</td>
+              <td style="color: rgba(245,240,232,0.45); padding: 0.65rem 0 0.65rem 0; font-size: 0.85rem;">{m.period}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Layout>

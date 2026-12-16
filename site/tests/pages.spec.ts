@@ -98,3 +98,13 @@ test('fotos: alle Galerie-Bilder haben loading=lazy', async ({ page }) => {
     await expect(imgs.nth(i)).toHaveAttribute('loading', 'lazy');
   }
 });
+
+test('die-band: Bandgeschichte enthält Iron Maiden', async ({ page }) => {
+  await page.goto('/die-band');
+  await expect(page.locator('body')).toContainText('Iron Maiden');
+});
+
+test('die-band: Mitgliederliste enthält Ebbrecht', async ({ page }) => {
+  await page.goto('/die-band');
+  await expect(page.locator('body')).toContainText('Ebbrecht');
+});
