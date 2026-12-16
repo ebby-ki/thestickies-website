@@ -1,21 +1,23 @@
-# StiFi-Website – The Stickies
+# StiFi-Website – Sticky Fingers
 
 Stand 16.12.2026. Kompakte Arbeitsübersicht; globale persönliche Regeln gelten zusätzlich.
 
 ## Auftrag und Ablage
 
-- Zweck: Kompletter Neuaufbau der Website für die Tiroler Rockband „The Stickies" (thestickies.at). Strategie → Marke → Designsystem → Website.
-- Frist: offen (noch nicht vereinbart). Budget: offen. Empfänger: The Stickies (Band). Deploy-Ziel: Netlify (bereits verbunden).
+- Zweck: Kompletter Neuaufbau der Website für die Tiroler Rockband „Sticky Fingers" (thestickies.at). Strategie → Marke → Designsystem → Website.
+- Frist: offen (noch nicht vereinbart). Budget: offen. Empfänger: Sticky Fingers (Band). Deploy-Ziel: Netlify (bereits verbunden).
 - Projekt `C:\KI-Umgebung\work\StickyFingers\StiFi-Website`; Quelldaten `C:\KI-Umgebung\source\Source_StickyFingers` nur lesend.
 - Aufgaben [todo](tasks/todo.md), Korrekturen [lessons](tasks/lessons.md), [Entscheidungen](04_Entscheidungen/Entscheidungen.md).
 - Nichts bauen, bevor nicht Strategie, Markendefinition und alle notwendigen Vorlagen besprochen und freigegeben sind.
 
 ## Projektkontext – Was wir über die Band wissen
 
-- Band: The Stickies (früher: Sticky Fingers), gegründet 1981 in „Fiawabrunn", Tirol
-- Genre: Rhythm & Blues, Rock 'n' Roll
-- 5 Alben (inkl. Live): For Friends Only (1984), ...but we like it, Fiawabrunnerisch, Acoustic Rock Duo, Live in der Utopia 1988
-- Domain: the-stickies.at / thestickies.at (bereits Eigentum der Band; Domain-Zertifikat in Source_StickyFingers)
+- Band: Sticky Fingers, gegründet 1981 in „Fiawabrunn", Tirol. Domain thestickies.at weil stickyfingers.at vergeben war — Bandname bleibt Sticky Fingers.
+- Genre: Rhythm & Blues, Rock 'n' Roll. Slogan: „Denn Rock 'n' Roll, das tut wohl!"
+- 6 Alben: For Friends Only (1984), ...but we like it, Fiawabrunnerisch, BAJO 2 4 U (Babsi & Jo Duo), Asphalt#2 Live in der Gerberei (20.05.2009), Gerberei Live
+- Domain: thestickies.at (bereits Eigentum; Domain-Zertifikat in Source_StickyFingers). Kein Hosting-Wechsel nötig, Netlify.
+- Kontakt/Impressum: Joe Lichtmannegger, Lindauweg 16a, 6391 Fieberbrunn, +43 699 102 36 204, liachtei@gmail.com
+- Mitglieder (chronologisch): Joe Lichtmannegger (Gesang/Gitarre), Erwin Raffler (Gesang/Gitarre), Harald Lanzinger (Bass), Helmut Pletzenauer (Schlagzeug) → Pletzer Mich (Bass) → Schwaiger Arno (Bass), Graf Walter (Schlagzeug) → Wieser Kurt (Gitarre), Neubauer Peter (Synthi) → Ebbrecht Erich/Ebby (Schlagzeug) → Batural Kaan (Bass), Pletzenauer Babsi (Bass) | Sängerinnen: Gerlinde, Babsi, Lizzy, Tina, Mariko
 
 ## Bestehende Website (Ist-Stand)
 
