@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AudioAlbum from '../components/AudioAlbum.astro';
+import { albums } from '../data/albums';
+import 'plyr/dist/plyr.css';
+---
+
+<Layout title="Musik" description="Sticky Fingers – Musik, Alben und Tracks. Rhythm & Blues und Rock 'n' Roll aus Tirol.">
+  <!-- Seiten-Hero -->
+  <section
+    style="
+      background: var(--color-black);
+      padding: 5rem 1.5rem 3rem;
+      border-bottom: 1px solid rgba(217,69,43,0.3);
+    "
+  >
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h1
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(2.5rem, 8vw, 5rem);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--color-white);
+          margin: 0 0 1rem;
+        "
+      >
+        Musik
+      </h1>
+      <p style="font-family: var(--font-accent); color: var(--color-red); font-size: 1.1rem; letter-spacing: 0.1em; margin: 0;">
+        6 Alben · 21 Tracks
+      </p>
+    </div>
+  </section>
+
+  <!-- Alben -->
+  <section style="background: var(--color-black); padding: 3rem 1.5rem 5rem;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      {albums.map((album) => (
+        <AudioAlbum album={album} />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import Plyr from 'plyr';
+  Plyr.setup('.plyr-track', {
+    controls: ['play', 'progress', 'current-time', 'mute', 'volume'],
+  });
+</script>

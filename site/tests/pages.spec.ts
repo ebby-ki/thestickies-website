@@ -62,3 +62,23 @@ test('home: Geschichte-Intro enthält Fiawabrunn', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('body')).toContainText('Fiawabrunn');
 });
+
+test('musik: alle 6 Albumtitel vorhanden', async ({ page }) => {
+  await page.goto('/musik');
+  for (const title of [
+    'For Friends Only', '...but we like it', 'Fiawabrunnerisch',
+    'BAJO 2 4 U', 'Asphalt#2', 'Gerberei Live'
+  ]) {
+    await expect(page.getByText(title).first()).toBeVisible();
+  }
+});
+
+test('musik: alle audio-Elemente haben preload=none', async ({ page }) => {
+  await page.goto('/musik');
+  const audioElements = page.locator('audio');
+  const count = await audioElements.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await expect(audioElements.nth(i)).toHaveAttribute('preload', 'none');
+  }
+});

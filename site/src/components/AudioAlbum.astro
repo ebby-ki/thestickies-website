@@ -1,0 +1,47 @@
+---
+import type { Album } from '../data/albums';
+import AudioTrack from './AudioTrack.astro';
+
+interface Props {
+  album: Album;
+}
+
+const { album } = Astro.props;
+---
+
+<article
+  style="
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+  "
+>
+  <header style="margin-bottom: 1.5rem;">
+    <h2
+      style="
+        font-family: var(--font-heading);
+        font-size: clamp(1.3rem, 4vw, 2rem);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--color-white);
+        margin: 0 0 0.4rem;
+      "
+    >
+      {album.title}
+    </h2>
+    <p style="font-family: var(--font-body); font-size: 0.85rem; color: var(--color-red); margin: 0 0 0.25rem; letter-spacing: 0.05em;">
+      {album.year}
+    </p>
+    <p style="font-family: var(--font-body); font-size: 0.8rem; color: rgba(245,240,232,0.45); margin: 0;">
+      {album.lineup}
+    </p>
+  </header>
+
+  <div>
+    {album.tracks.map((track) => (
+      <AudioTrack track={track} />
+    ))}
+  </div>
+</article>
