@@ -108,3 +108,28 @@ test('die-band: Mitgliederliste enthält Ebbrecht', async ({ page }) => {
   await page.goto('/die-band');
   await expect(page.locator('body')).toContainText('Ebbrecht');
 });
+
+test('kontakt: Formular-Felder vorhanden', async ({ page }) => {
+  await page.goto('/kontakt');
+  await expect(page.locator('input[name="name"]')).toBeVisible();
+  await expect(page.locator('input[name="email"]')).toBeVisible();
+  await expect(page.locator('textarea[name="message"]')).toBeVisible();
+});
+
+test('kontakt: Honeypot-Feld vorhanden', async ({ page }) => {
+  await page.goto('/kontakt');
+  const honeypot = page.locator('input[name="bot-field"]');
+  await expect(honeypot).toHaveCount(1);
+});
+
+test('kontakt: Impressum enthält Pflichtangaben', async ({ page }) => {
+  await page.goto('/kontakt');
+  await expect(page.locator('body')).toContainText('Joe Lichtmannegger');
+  await expect(page.locator('body')).toContainText('6391 Fieberbrunn');
+});
+
+test('kontakt: Datenschutz nennt Netlify und dsb.gv.at', async ({ page }) => {
+  await page.goto('/kontakt');
+  await expect(page.locator('body')).toContainText('Netlify');
+  await expect(page.locator('body')).toContainText('dsb.gv.at');
+});
