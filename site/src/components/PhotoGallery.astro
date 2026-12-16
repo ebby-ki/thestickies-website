@@ -1,0 +1,58 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  photos: Photo[];
+  groupId: string;
+}
+
+const { photos, groupId } = Astro.props;
+---
+
+<div
+  id={groupId}
+  style="
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.5rem;
+  "
+>
+  {photos.map((photo) => (
+    <a
+      data-lg-src={photo.src}
+      class="gallery-item"
+      href={photo.src}
+      style="display: block; overflow: hidden; cursor: pointer;"
+    >
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
+        style="
+          width: 100%;
+          height: 200px;
+          object-fit: cover;
+          display: block;
+          filter: grayscale(20%);
+          transition: filter 0.3s, transform 0.3s;
+        "
+      />
+    </a>
+  ))}
+</div>
+
+<script define:vars={{ groupId }}>
+  import('lightgallery').then(({ default: lightGallery }) => {
+    const el = document.getElementById(groupId);
+    if (el) {
+      lightGallery(el, {
+        selector: '.gallery-item',
+        speed: 400,
+        download: false,
+      });
+    }
+  });
+</script>

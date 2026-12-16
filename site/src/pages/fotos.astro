@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import 'lightgallery/css/lightgallery.css';
+
+const group1 = [
+  { src: '/images/gallery/101thestickies_pic-sticky-me-compressor-large.jpg', alt: 'Sticky Fingers Band' },
+  { src: '/images/gallery/102thestickies_foto-bajo-compressor-large.jpg', alt: 'Sticky Fingers' },
+  { src: '/images/gallery/103thestickies_gerlinde-u-joe-large.jpg', alt: 'Gerlinde und Joe' },
+  { src: '/images/gallery/104thestickies_gerlinde-joe-kaan-u-ebby-compressor-large.jpg', alt: 'Gerlinde, Joe, Kaan und Ebby' },
+  { src: '/images/gallery/105thestickies_gerlinde-joe-kaan-u-ebby-live-compressor-large.jpg', alt: 'Live-Auftritt' },
+  { src: '/images/gallery/106thestickies_lizzy-u-kaan-compressor-large.jpg', alt: 'Lizzy und Kaan' },
+  { src: '/images/gallery/107thestickies_sticky-mit-babsi-joe-murks-u-ebby-compressor-large.jpg', alt: 'Sticky mit Babsi, Joe und Ebby' },
+  { src: '/images/gallery/108thestickies_sticky-mit-gerlinde-compressor-large.jpg', alt: 'Sticky mit Gerlinde' },
+  { src: '/images/gallery/109thestickies_pic-stickies-1984-compressor-large.jpg', alt: 'Sticky Fingers 1984' },
+  { src: '/images/gallery/110thestickies_pic-sticky-mit-kurt-peter-arno-ebby-compressor-large.jpg', alt: 'Kurt, Peter, Arno und Ebby' },
+  { src: '/images/gallery/111thestickies_ebby_konzert_chezzis-large.jpg', alt: 'Ebby im Konzert' },
+  { src: '/images/gallery/112thestickies_gerl-kaan-ebby-large.jpg', alt: 'Gerlinde, Kaan und Ebby' },
+  { src: '/images/gallery/113thestickies_gerl-rockst-compressor-large.jpg', alt: 'Gerlinde Rockstadl' },
+  { src: '/images/gallery/114thestickies_gerl-kaan-ebby-large.jpg', alt: 'Gerlinde, Kaan und Ebby' },
+  { src: '/images/gallery/115thestickies_gerl-u-i-large.jpg', alt: 'Gerlinde' },
+  { src: '/images/gallery/116thestickies_st1983a-large.jpg', alt: 'Sticky Fingers 1983' },
+  { src: '/images/gallery/117thestickies_sticky-fingers-1996-12-25-pic01-compressor-large.jpg', alt: 'Sticky Fingers Weihnachten 1996' },
+  { src: '/images/gallery/118thestickies_sticky-git-2-large.jpg', alt: 'Sticky Fingers' },
+  { src: '/images/gallery/stifi_band_1996.jpg', alt: 'Sticky Fingers Band 1996' },
+];
+
+const group2 = [
+  { src: '/images/gallery/201thestickies_joe-1997-compressor-large.jpg', alt: 'Joe 1997' },
+  { src: '/images/gallery/202thestickies-compressor-large.jpg', alt: 'Sticky Fingers' },
+  { src: '/images/gallery/203thestickies_2002_lofer-compressor-large.jpg', alt: 'Konzert in Lofer 2002' },
+  { src: '/images/gallery/204thestickies_joe-compressor-large.jpg', alt: 'Joe' },
+  { src: '/images/gallery/205thestickies_1997-compressor-large.jpg', alt: 'Sticky Fingers 1997' },
+  { src: '/images/gallery/206thestickies_2002_lofer-compressor-large.jpg', alt: 'Lofer 2002' },
+  { src: '/images/gallery/207thestickies_1969_judenburg-compressor-large.jpg', alt: 'Judenburg' },
+  { src: '/images/gallery/208thestickies_joe_2001-compressor-large.jpg', alt: 'Joe 2001' },
+  { src: '/images/gallery/209thestickies_1994_fieberbrunn-compressor-large.jpg', alt: 'Fieberbrunn 1994' },
+  { src: '/images/gallery/210thestickies_1993-compressor-large.jpg', alt: 'Sticky Fingers 1993' },
+];
+
+const group3 = [
+  { src: '/images/gallery/301thestickies_arno-walta-u-i-large.jpg', alt: 'Arno, Walter' },
+  { src: '/images/gallery/302thestickies_babsi-ebby-u-i-large.jpg', alt: 'Babsi und Ebby' },
+  { src: '/images/gallery/303thestickies_babsi-mu-ebby-u-i-large.jpg', alt: 'Babsi und Ebby' },
+  { src: '/images/gallery/304thestickies_ebby-u-i-large.jpg', alt: 'Ebby' },
+  { src: '/images/gallery/305thestickies_ebby-large.jpg', alt: 'Ebby' },
+  { src: '/images/gallery/306thestickies_erwin-scan-large.jpg', alt: 'Erwin' },
+  { src: '/images/gallery/307thestickies_eva-treibhaus-large.jpg', alt: 'Eva im Treibhaus' },
+  { src: '/images/gallery/308thestickies_eva-u-me-git-large.jpg', alt: 'Eva und Gitarre' },
+  { src: '/images/gallery/309thestickies_heli-scan-large.jpg', alt: 'Helmut' },
+  { src: '/images/gallery/310thestickies_kurt-peda-arno-u-i-large.jpg', alt: 'Kurt, Arno' },
+  { src: '/images/gallery/311thestickies_me-scan-large.jpg', alt: 'Joe' },
+  { src: '/images/gallery/312thestickies_mich-scan-large.jpg', alt: 'Mich' },
+  { src: '/images/gallery/313thestickies_sticky-86-scan-large.jpg', alt: 'Sticky Fingers 1986' },
+  { src: '/images/gallery/314thestickies_sticky-mittaenzerin-large.jpg', alt: 'Sticky mit Tänzerin' },
+];
+
+const group4 = [
+  { src: '/images/gallery/401thestickies_2017_altegerberei-compressor-large.jpg', alt: 'Alte Gerberei 2017' },
+  { src: '/images/gallery/402thestickies_mariazell-2008-compressor-large.jpg', alt: 'Mariazell 2008' },
+  { src: '/images/gallery/403thestickies_mariazell-2008-compressor-large.jpg', alt: 'Mariazell 2008' },
+  { src: '/images/gallery/404thestickies_rockstadl-1995-compressor-large.jpg', alt: 'Rockstadl 1995' },
+  { src: '/images/gallery/405thestickies-compressor-large.jpg', alt: 'Sticky Fingers' },
+  { src: '/images/gallery/406thestickies_st1983b-compressor-large.jpg', alt: 'Sticky Fingers 1983' },
+  { src: '/images/gallery/407thestickies_lofer-2001-compressor-large.jpg', alt: 'Lofer 2001' },
+  { src: '/images/gallery/408thestickies_bc-saustall-2009-compressor-large.jpg', alt: 'BC Saustall 2009' },
+  { src: '/images/gallery/409thestickies_mygeneration-2012-compressor-large.jpg', alt: 'My Generation 2012' },
+  { src: '/images/gallery/410thestickies_mariazell-2008-compressor-large.jpg', alt: 'Mariazell 2008' },
+];
+---
+
+<Layout title="Fotos" description="Sticky Fingers – Fotos aus über 40 Jahren Rock 'n' Roll in Tirol.">
+  <!-- Seiten-Hero -->
+  <section style="background: var(--color-black); padding: 5rem 1.5rem 3rem; border-bottom: 1px solid rgba(217,69,43,0.3);">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h1
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(2.5rem, 8vw, 5rem);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--color-white);
+          margin: 0 0 1rem;
+        "
+      >
+        Fotos
+      </h1>
+      <p style="font-family: var(--font-accent); color: var(--color-red); font-size: 1.1rem; letter-spacing: 0.1em; margin: 0;">
+        53 Fotos · 1981 bis 2017
+      </p>
+    </div>
+  </section>
+
+  <section style="background: var(--color-black); padding: 3rem 1.5rem 2rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="font-family: var(--font-heading); color: var(--color-white); font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 1.5rem; opacity: 0.6;">
+        Besetzungen
+      </h2>
+      <PhotoGallery photos={group1} groupId="gallery-1" />
+    </div>
+  </section>
+
+  <section style="background: var(--color-black); padding: 2rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="font-family: var(--font-heading); color: var(--color-white); font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 1.5rem; opacity: 0.6;">
+        Konzerte 1993–2003
+      </h2>
+      <PhotoGallery photos={group2} groupId="gallery-2" />
+    </div>
+  </section>
+
+  <section style="background: var(--color-black); padding: 2rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="font-family: var(--font-heading); color: var(--color-white); font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 1.5rem; opacity: 0.6;">
+        Porträts
+      </h2>
+      <PhotoGallery photos={group3} groupId="gallery-3" />
+    </div>
+  </section>
+
+  <section style="background: var(--color-black); padding: 2rem 1.5rem 5rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="font-family: var(--font-heading); color: var(--color-white); font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 1.5rem; opacity: 0.6;">
+        Veranstaltungen
+      </h2>
+      <PhotoGallery photos={group4} groupId="gallery-4" />
+    </div>
+  </section>
+</Layout>

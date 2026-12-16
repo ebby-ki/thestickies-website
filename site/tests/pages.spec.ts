@@ -82,3 +82,19 @@ test('musik: alle audio-Elemente haben preload=none', async ({ page }) => {
     await expect(audioElements.nth(i)).toHaveAttribute('preload', 'none');
   }
 });
+
+test('fotos: genau 53 Galerie-Bilder vorhanden', async ({ page }) => {
+  await page.goto('/fotos');
+  const items = page.locator('[data-lg-src]');
+  await expect(items).toHaveCount(53);
+});
+
+test('fotos: alle Galerie-Bilder haben loading=lazy', async ({ page }) => {
+  await page.goto('/fotos');
+  const imgs = page.locator('.gallery-item img');
+  const count = await imgs.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await expect(imgs.nth(i)).toHaveAttribute('loading', 'lazy');
+  }
+});
