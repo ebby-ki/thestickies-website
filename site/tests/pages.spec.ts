@@ -24,3 +24,25 @@ test('design: Body-Font ist Source Serif 4', async ({ page }) => {
   );
   expect(fontFamily).toContain('Source Serif 4');
 });
+
+test('nav: alle 4 Haupt-Links vorhanden', async ({ page }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Hauptnavigation' });
+  await expect(nav.getByRole('link', { name: 'Musik' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Fotos' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Die Band' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Kontakt' })).toBeVisible();
+});
+
+test('nav: Mobile Hamburger öffnet Menü', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.locator('[aria-label="Menü öffnen"]').click();
+  const mobileMenu = page.locator('#nav-mobile');
+  await expect(mobileMenu.getByRole('link', { name: 'Musik' })).toBeVisible();
+});
+
+test('footer: enthält Sticky Fingers', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('footer')).toContainText('Sticky Fingers');
+});

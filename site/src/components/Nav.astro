@@ -1,0 +1,143 @@
+---
+const links = [
+  { href: '/musik', label: 'Musik' },
+  { href: '/fotos', label: 'Fotos' },
+  { href: '/die-band', label: 'Die Band' },
+  { href: '/kontakt', label: 'Kontakt' },
+];
+---
+
+<nav
+  style="position: sticky; top: 0; z-index: 50; background: var(--color-black);"
+  aria-label="Hauptnavigation"
+>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px;">
+    <a href="/" aria-label="Sticky Fingers – Zur Startseite">
+      <img
+        src="/images/logo-white.png"
+        alt="Sticky Fingers"
+        width="120"
+        height="40"
+        style="height: 36px; width: auto;"
+      />
+    </a>
+
+    <!-- Desktop-Links -->
+    <ul
+      id="nav-links"
+      style="
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      "
+    >
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            style="
+              color: var(--color-offwhite);
+              font-family: var(--font-heading);
+              font-weight: 700;
+              font-size: 0.85rem;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              text-decoration: none;
+              transition: color 0.2s;
+            "
+            onmouseover="this.style.color='var(--color-red)'"
+            onmouseout="this.style.color='var(--color-offwhite)'"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Hamburger (Mobile) -->
+    <button
+      id="nav-toggle"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+      style="
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        color: var(--color-offwhite);
+      "
+    >
+      <svg id="icon-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg id="icon-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile-Menü -->
+  <div
+    id="nav-mobile"
+    style="
+      display: none;
+      background: var(--color-black);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    "
+  >
+    <ul style="list-style: none; margin: 0; padding: 1rem 1.5rem 1.5rem;">
+      {links.map(({ href, label }) => (
+        <li style="padding: 0.5rem 0;">
+          <a
+            href={href}
+            style="
+              color: var(--color-offwhite);
+              font-family: var(--font-heading);
+              font-weight: 700;
+              font-size: 1.1rem;
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+            "
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  @media (max-width: 767px) {
+    #nav-links {
+      display: none !important;
+    }
+    #nav-toggle {
+      display: block !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const mobile = document.getElementById('nav-mobile');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = mobile?.style.display === 'block';
+    if (mobile) mobile.style.display = isOpen ? 'none' : 'block';
+    if (toggle) toggle.setAttribute('aria-label', isOpen ? 'Menü öffnen' : 'Menü schließen');
+    if (toggle) toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    if (iconOpen) iconOpen.style.display = isOpen ? 'block' : 'none';
+    if (iconClose) iconClose.style.display = isOpen ? 'none' : 'block';
+  });
+</script>

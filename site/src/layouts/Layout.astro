@@ -1,0 +1,30 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Sticky Fingers – Tiroler Rock seit 1981. Rhythm & Blues, Rock \'n\' Roll aus Fieberbrunn.' } = Astro.props;
+---
+
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Sticky Fingers</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Cloudflare Web Analytics: Token nach Go-Live eintragen -->
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
