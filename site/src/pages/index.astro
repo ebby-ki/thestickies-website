@@ -1,7 +1,165 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import 'plyr/dist/plyr.css';
+
+const previewPhotos = [
+  '/images/gallery/101thestickies_pic-sticky-me-compressor-large.jpg',
+  '/images/gallery/102thestickies_foto-bajo-compressor-large.jpg',
+  '/images/gallery/103thestickies_gerlinde-u-joe-large.jpg',
+  '/images/gallery/104thestickies_gerlinde-joe-kaan-u-ebby-compressor-large.jpg',
+  '/images/gallery/105thestickies_gerlinde-joe-kaan-u-ebby-live-compressor-large.jpg',
+  '/images/gallery/106thestickies_lizzy-u-kaan-compressor-large.jpg',
+];
 ---
 
 <Layout title="Home">
-  <h1 style="padding: 4rem 1.5rem; text-align: center;">Sticky Fingers</h1>
+  <!-- Hero -->
+  <Hero
+    image="/images/hero-band.jpg"
+    title="Sticky Fingers"
+    subtitle="Tirol · 1981"
+  />
+
+  <!-- Musik-Streifen -->
+  <section style="background: var(--color-black); padding: 4rem 1.5rem;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h2 style="color: var(--color-white); font-size: 1.1rem; letter-spacing: 0.15em; margin: 0 0 2rem; opacity: 0.6;">
+        Reinhören
+      </h2>
+
+      <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+        <div>
+          <p style="color: var(--color-offwhite); font-family: var(--font-body); font-size: 0.9rem; margin: 0 0 0.5rem; opacity: 0.7;">Cheating Ladies</p>
+          <audio preload="none" src="/audio/for-friends-only/01-07-cheating-ladies.mp3" class="plyr-audio"></audio>
+        </div>
+        <div>
+          <p style="color: var(--color-offwhite); font-family: var(--font-body); font-size: 0.9rem; margin: 0 0 0.5rem; opacity: 0.7;">Coming Back</p>
+          <audio preload="none" src="/audio/but-we-like-it/01-01-coming-back.mp3" class="plyr-audio"></audio>
+        </div>
+      </div>
+
+      <a
+        href="/musik"
+        style="
+          display: inline-block;
+          font-family: var(--font-heading);
+          font-size: 0.85rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--color-red);
+          text-decoration: none;
+          border-bottom: 1px solid var(--color-red);
+          padding-bottom: 2px;
+        "
+      >
+        Alle Alben →
+      </a>
+    </div>
+  </section>
+
+  <!-- Geschichte-Intro -->
+  <section style="background: var(--color-offwhite); padding: 5rem 1.5rem;">
+    <div style="max-width: 720px; margin: 0 auto;">
+      <h2
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(1.8rem, 5vw, 3rem);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--color-black);
+          margin: 0 0 1.5rem;
+        "
+      >
+        Die Band
+      </h2>
+      <p style="font-family: var(--font-body); font-size: 1.15rem; line-height: 1.75; color: var(--color-dark); margin: 0 0 1.5rem;">
+        Die Sticky Fingers wurden Ende 1981 in „Fiawabrunn" gegründet. Die Gründungsmitglieder waren Joe (Liachtei) – Gesang und Gitarre, Erwin Raffler, Harald Lanzinger und Helmut Pletzenauer. Schon 1984 erschien die LP „For Friends Only".
+      </p>
+      <a
+        href="/die-band"
+        style="
+          display: inline-block;
+          font-family: var(--font-heading);
+          font-size: 0.85rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--color-black);
+          text-decoration: none;
+          border-bottom: 2px solid var(--color-red);
+          padding-bottom: 2px;
+        "
+      >
+        Mehr lesen →
+      </a>
+    </div>
+  </section>
+
+  <!-- Galerie-Vorschau -->
+  <section style="background: var(--color-black); padding: 5rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(1.8rem, 5vw, 3rem);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--color-white);
+          margin: 0 0 2rem;
+        "
+      >
+        Fotos
+      </h2>
+
+      <div
+        data-section="gallery-preview"
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 0.75rem;
+          margin-bottom: 2rem;
+        "
+      >
+        {previewPhotos.map((src) => (
+          <img
+            src={src}
+            alt="Sticky Fingers"
+            loading="lazy"
+            style="
+              width: 100%;
+              height: 220px;
+              object-fit: cover;
+              display: block;
+              filter: grayscale(30%);
+              transition: filter 0.3s;
+            "
+          />
+        ))}
+      </div>
+
+      <a
+        href="/fotos"
+        style="
+          display: inline-block;
+          font-family: var(--font-heading);
+          font-size: 0.85rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--color-red);
+          text-decoration: none;
+          border-bottom: 1px solid var(--color-red);
+          padding-bottom: 2px;
+        "
+      >
+        Alle Fotos →
+      </a>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  import Plyr from 'plyr';
+  const players = Plyr.setup('.plyr-audio', {
+    controls: ['play', 'progress', 'current-time', 'mute', 'volume'],
+  });
+</script>

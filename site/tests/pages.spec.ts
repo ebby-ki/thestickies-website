@@ -46,3 +46,19 @@ test('footer: enthält Sticky Fingers', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('footer')).toContainText('Sticky Fingers');
 });
+
+test('home: Hero enthält Bandname Sticky Fingers', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toContainText('Sticky Fingers');
+});
+
+test('home: Galerie-Vorschau zeigt genau 6 Fotos', async ({ page }) => {
+  await page.goto('/');
+  const previewImgs = page.locator('[data-section="gallery-preview"] img');
+  await expect(previewImgs).toHaveCount(6);
+});
+
+test('home: Geschichte-Intro enthält Fiawabrunn', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('body')).toContainText('Fiawabrunn');
+});
