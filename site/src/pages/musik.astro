@@ -34,11 +34,63 @@ import 'plyr/dist/plyr.css';
   </section>
 
   <!-- Alben -->
-  <section style="background: var(--color-black); padding: 3rem 1.5rem 5rem;">
+  <section style="background: var(--color-black); padding: 3rem 1.5rem 4rem;">
     <div style="max-width: 800px; margin: 0 auto;">
       {albums.map((album) => (
         <AudioAlbum album={album} />
       ))}
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section style="background: var(--color-dark); padding: 4rem 1.5rem 5rem; border-top: 1px solid rgba(217,69,43,0.3);">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h2
+        style="
+          font-family: var(--font-heading);
+          font-size: clamp(1.5rem, 4vw, 2.5rem);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--color-white);
+          margin: 0 0 0.5rem;
+        "
+      >
+        Live-Video
+      </h2>
+      <p style="font-family: var(--font-accent); color: var(--color-red); font-size: 0.95rem; letter-spacing: 0.08em; margin: 0 0 2rem;">
+        Utopia · „Musiker für Utopia" · 1988
+      </p>
+
+      <div style="position: relative; width: 100%; background: #000; border-radius: 2px; overflow: hidden;">
+        {/* TODO: URL nach FTP-Upload auf easyname eintragen */}
+        <video
+          controls
+          preload="none"
+          style="width: 100%; display: block; max-height: 480px;"
+        >
+          <source src="https://media.thestickies.at/videos/sticky-fingers-utopia-1988.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <ul
+        style="
+          margin: 1.25rem 0 0;
+          padding: 0;
+          list-style: none;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem 1.5rem;
+          font-family: var(--font-body);
+          font-size: 0.88rem;
+          color: rgba(245,240,232,0.5);
+        "
+      >
+        <li>There's gonna be some rockin'</li>
+        <li>All the way from Memphis</li>
+        <li>Coming back</li>
+        <li>Sitting by the fire</li>
+        <li>Don't speak no evil</li>
+      </ul>
     </div>
   </section>
 </Layout>
