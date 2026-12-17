@@ -14,6 +14,7 @@ const { photos, groupId } = Astro.props;
 
 <div
   id={groupId}
+  data-gallery-group
   style="
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -44,15 +45,14 @@ const { photos, groupId } = Astro.props;
   ))}
 </div>
 
-<script define:vars={{ groupId }}>
-  import('lightgallery').then(({ default: lightGallery }) => {
-    const el = document.getElementById(groupId);
-    if (el) {
-      lightGallery(el, {
-        selector: '.gallery-item',
-        speed: 400,
-        download: false,
-      });
-    }
+<script>
+  import lightGallery from 'lightgallery';
+
+  document.querySelectorAll('[data-gallery-group]').forEach((el) => {
+    lightGallery(el as HTMLElement, {
+      selector: '.gallery-item',
+      speed: 400,
+      download: false,
+    });
   });
 </script>
