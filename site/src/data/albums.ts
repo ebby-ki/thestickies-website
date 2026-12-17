@@ -1,6 +1,7 @@
 export interface Track {
   title: string;
   file: string;
+  description?: string;
 }
 
 export interface Album {
@@ -31,7 +32,7 @@ export const albums: Album[] = [
     year: '1992',
     lineup: 'Joe · Kurt · Arno · Peter · Ebby',
     tracks: [
-      { title: 'Coming Back',           file: '/audio/but-we-like-it/01-01-coming-back.mp3' },
+      { title: 'Coming Back',           file: '/audio/but-we-like-it/01-01-coming-back.mp3', description: 'Dieses Stück ist von der CD „…but we like it!" aus den 90ern und wurde in folgender Besetzung eingespielt: Joe (Liachtei) – Gesang und Gitarre, Peter Neubauer - Synthi, Arno Schwaiger - Bass und Ebby - drums. Erwin Raffler singt die 2. Stimme(n) dazu und Kurt Wieser steuert ein Solo bei.' },
       { title: 'Sitting by the Fire',   file: '/audio/but-we-like-it/03-02-sitting-by-the-fire.mp3' },
       { title: 'Really Got a Feeling',  file: '/audio/but-we-like-it/04-03-really-got-a-feeling.mp3' },
       { title: 'Just Another Day',      file: '/audio/but-we-like-it/06-04-just-another-day.mp3' },

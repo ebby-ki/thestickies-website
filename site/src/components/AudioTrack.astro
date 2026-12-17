@@ -10,25 +10,43 @@ const { track } = Astro.props;
 
 <div
   style="
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.75rem 0;
+    padding: 0.85rem 0;
     border-bottom: 1px solid rgba(255,255,255,0.08);
   "
 >
-  <span
+  <div
     style="
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      color: var(--color-offwhite);
-      flex: 1;
-      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
     "
   >
-    {track.title}
-  </span>
-  <div style="flex: 0 0 auto; width: min(300px, 55%);">
-    <audio preload="none" src={track.file} class="plyr-track"></audio>
+    <span
+      style="
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--color-offwhite);
+        flex: 1;
+        min-width: 0;
+      "
+    >
+      {track.title}
+    </span>
+    <div style="flex: 0 0 auto; width: min(300px, 55%);">
+      <audio preload="none" src={track.file} class="plyr-track"></audio>
+    </div>
   </div>
+  {track.description && (
+    <p
+      style="
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        color: rgba(245,240,232,0.45);
+        margin: 0.45rem 0 0;
+        line-height: 1.55;
+      "
+    >
+      {track.description}
+    </p>
+  )}
 </div>
