@@ -29,7 +29,7 @@ export const albums: Album[] = [
     id: 'but-we-like-it',
     title: '...but we like it',
     year: '1992',
-    lineup: 'Joe · Erwin · Arno · Walter · Ebby',
+    lineup: 'Joe · Kurt · Arno · Peter · Ebby',
     tracks: [
       { title: 'Coming Back',           file: '/audio/but-we-like-it/01-01-coming-back.mp3' },
       { title: 'Sitting by the Fire',   file: '/audio/but-we-like-it/03-02-sitting-by-the-fire.mp3' },
@@ -42,7 +42,7 @@ export const albums: Album[] = [
     id: 'fiawabrunnerisch',
     title: 'Fiawabrunnerisch',
     year: '1990er',
-    lineup: 'Joe · Erwin · Arno · Walter · Ebby',
+    lineup: 'Joe · Kurt · Peter · Rainer · Ebby · Peter (Zuckasax) · Tiger (Prinzessinbass) · Murks (2. Prinzessinsolo)',
     tracks: [
       { title: 'Brauna Zucka',           file: '/audio/fiawabrunnerisch/01-21-brauna-zucka.mp3' },
       { title: 'Warum? Wieso? Weshalb?', file: '/audio/fiawabrunnerisch/02-22-warum-wieso-weshalb.mp3' },
@@ -62,22 +62,14 @@ export const albums: Album[] = [
   },
   {
     id: 'asphalt2-live',
-    title: 'Asphalt#2',
-    year: '2009',
-    lineup: 'Live in der Gerberei · 20. Mai 2009',
+    title: 'ASPHALT#2',
+    year: '2009 – Live in der Alten Gerberei · 20. Mai 2009',
+    lineup: 'Joe · Elli · Lizzy · Andy · Ebby',
     tracks: [
       { title: 'Too Many People',  file: '/audio/asphalt2-live/07-31-too-many-people-live.mp3' },
       { title: 'Love Sneaking Up', file: '/audio/asphalt2-live/35-35-love-sneaking-up-live.mp3' },
-    ],
-  },
-  {
-    id: 'gerberei-live',
-    title: 'Gerberei Live',
-    year: '2009',
-    lineup: 'Live in der Gerberei',
-    tracks: [
-      { title: 'Country Boy',  file: '/audio/gerberei-live/09-33-country-boy-live.mp3' },
-      { title: 'Coming Back',  file: '/audio/gerberei-live/03-34-coming-back-live.mp3' },
+      { title: 'Country Boy',      file: '/audio/gerberei-live/09-33-country-boy-live.mp3' },
+      { title: 'Coming Back',      file: '/audio/gerberei-live/03-34-coming-back-live.mp3' },
     ],
   },
 ];
