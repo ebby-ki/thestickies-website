@@ -109,17 +109,14 @@ test('die-band: Mitgliederliste enthält Ebbrecht', async ({ page }) => {
   await expect(page.locator('body')).toContainText('Ebbrecht');
 });
 
-test('kontakt: Formular-Felder vorhanden', async ({ page }) => {
+test('kontakt: Gitarren-Skizze vorhanden', async ({ page }) => {
   await page.goto('/kontakt');
-  await expect(page.locator('input[name="name"]')).toBeVisible();
-  await expect(page.locator('input[name="email"]')).toBeVisible();
-  await expect(page.locator('textarea[name="message"]')).toBeVisible();
+  await expect(page.locator('img[alt="Gitarrist – Bleistiftskizze"]')).toBeVisible();
 });
 
-test('kontakt: Honeypot-Feld vorhanden', async ({ page }) => {
+test('kontakt: Direkte Kontaktdaten vorhanden', async ({ page }) => {
   await page.goto('/kontakt');
-  const honeypot = page.locator('input[name="bot-field"]');
-  await expect(honeypot).toHaveCount(1);
+  await expect(page.locator('body')).toContainText('liachtei@gmail.com');
 });
 
 test('kontakt: Impressum enthält Pflichtangaben', async ({ page }) => {
